@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un pequeño detalle ✨</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-image: url('https://images.unsplash.com/photo-1493558103817-58b2924bce98');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    /* Brillo del sol al atardecer */
+    .sun-glow {
+      position: fixed;
+      bottom: 18vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(255,183,77,0.45), rgba(255,183,77,0.15), rgba(255,183,77,0));
+      filter: blur(8px);
+      animation: glowPulse 6s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+
+    /* Olas animadas */
+    .waves {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 22vh;
+      background: rgba(255,255,255,0.15);
+      border-radius: 100% 100% 0 0;
+      filter: blur(1px);
+      animation: waveMove 14s linear infinite;
+      z-index: 0;
+    }
+    .waves::after {
+      content: '';
+      position: absolute;
+      top: -18px;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      background: rgba(255,255,255,0.18);
+      border-radius: 100% 100% 0 0;
+      animation: waveMove 20s linear infinite reverse;
+    }
+
+    @keyframes waveMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.9);
+      padding: 22px;
+      border-radius: 18px;
+      width: 92%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+    h1 {
+      color: #ff9800;
+      letter-spacing: 1px;
+    }
+    input {
+      padding: 12px;
+      width: 90%;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 22px;
+      background: #ff4f81;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e63a6d;
+    }
+    .music-btn {
+      margin-top: 10px;
+      background: #ffa726;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 17px;
+      color: #333;
+      display: none;
+      animation: slideUp 1.2s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="sun-glow"></div>
+  <div class="waves"></div>
+  <div class="card">
+    <p style="font-style: italic; color:#555; margin-bottom:12px;">“Nadie tiene mayor amor que este, que uno ponga su vida por sus amigos.”<br><b>Juan 15:13</b> ✝️</p>
+    <h1>🌻 Hola 🌻</h1>
+    <p>Escribe tu nombre para ver un mensaje especial</p>
+    <input type="text" id="nameInput" placeholder="Tu nombre" />
+    <br />
+    <button onclick="showMessage()">Ver mensaje</button>
+    <button class="music-btn" onclick="toggleMusic()">🎶 Música suave</button>
+    <audio id="bgMusic" loop>
+      <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1c6e6b3b8c.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="message" id="messageBox"></div>
+  </div>
+
+  <script>
+    function showMessage() {
+      const name = document.getElementById("nameInput").value;
+      const messageBox = document.getElementById("messageBox");
+
+      if (name.trim() === "") {
+        alert("Por favor escribe tu nombre 😊");
+        return;
+      }
+
+      messageBox.style.display = "block";
+      messageBox.innerHTML = `
+        🌅🌊💖 Hola <b>${name}</b> 💖🌊🌅<br><br>
+        Quería dejarte este pequeño detalle con mucho cariño.<br>
+        Eres una persona muy especial y valiosa 🌷<br><br>
+        Así como el atardecer en la playa transmite paz,
+        deseo que tu corazón siempre esté lleno de calma y esperanza 🌅🌊<br><br>
+        Recuerda que el Señor Jesús siempre estará guiando tu vida,
+        cuidando cada paso que das y acompañándote en todo momento ✝️✨<br><br>
+        Quiero que sepas que siempre estaré para apoyarte,
+        porque eres mi mejor amiga y quiero lo mejor para ti 🤍<br><br>
+        <i>Atentamente,<br>Jota.</i> 💫
+      `;
+    }
+      function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      if (music.paused) {
+        music.volume = 0.3;
+        music.play();
+      } else {
+        music.pause();
+      }
+    }
+  </script>
+</body>
+</html>
